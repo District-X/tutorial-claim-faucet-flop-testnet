@@ -32,6 +32,50 @@ Kesimpulan jujurnya: klaim ini permainan ketekunan terotomatisasi, bukan kecepat
 
 > Catatan jalur alternatif: ada juga CLI resmi `@flop-labs/cli`. Jalur itu butuh file keystore Polkadot.js standar + password. **File ekspor dari aplikasi mobile SubWallet BUKAN keystore standar** (isinya wadah backup banyak akun) dan ditolak CLI — jangan buang waktu di rute itu. Panduan ini memakai jalur payload bertanda tangan, yang tidak butuh keystore sama sekali.
 
+### Persiapan Termux (jalur HP)
+
+Seperti praktik kami, Termux disiapkan lebih dulu sebelum hari klaim:
+
+1. Install Termux dari sumber resminya (F-Droid atau GitHub Termux) — versi Play Store sudah lama tidak diperbarui.
+2. Buka Termux dan pastikan kamu berada di sesi biasa: prompt-nya `~ $`. Bila prompt-mu `root@localhost:~#`, kamu sedang berada di dalam *proot* — ketik `exit` dulu sampai kembali ke `~ $`. Di dalam proot, penyimpanan HP tidak terlihat dan persiapanmu tidak akan terpakai oleh langkah-langkah berikutnya.
+3. Perbarui daftar paket Termux:
+
+   ```bash
+   pkg update && pkg upgrade
+   ```
+
+4. Beri Termux izin penyimpanan (supaya bisa membaca folder bersama seperti Download bila diperlukan):
+
+   ```bash
+   termux-setup-storage
+   ```
+
+   Lalu izinkan pada popup Android yang muncul.
+
+5. Install Node.js dan curl:
+
+   ```bash
+   pkg install nodejs curl
+   ```
+
+   Paket `nodejs` sekaligus memasang `node` dan `npm`.
+
+6. Install CLI resmi FLOP:
+
+   ```bash
+   npm install -g @flop-labs/cli
+   ```
+
+7. Verifikasi instalasi:
+
+   ```bash
+   flop --version
+   ```
+
+   Harus menampilkan versi CLI. Pada praktik kami: `@flop-labs/cli` 0.11.1, dengan Node.js 26.14.0 dan npm 12.2.3 (versi persisnya mengikuti rilis terbaru saat kamu menginstall).
+
+Peran CLI di panduan ini adalah alat pendamping — untuk verifikasi versi dan, bila kamu memiliki keystore Polkadot.js standar, jalur klaim lokal alternatif. Jalur utama panduan ini (payload bertanda tangan + loop curl di Bagian 3) tetap berjalan tanpa CLI; yang wajib ada di Termux untuk jalur utama hanyalah `curl`.
+
 ## 3. Langkah demi langkah
 
 ### Langkah 0 — Cek kelayakan dulu
