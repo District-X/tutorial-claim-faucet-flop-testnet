@@ -75,7 +75,7 @@ flop-faucet-agent/v1|0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c4
 4. Klik **Sign** (Tandatangan pesan), lalu setujui di popup SubWallet dengan password-mu (kamu ketik sendiri di wallet-mu).
 5. Salin **signature** yang muncul (diawali `0x...`, 64 byte).
 
-Teks klaim + signature ini **aman dibagikan** ke siapa pun yang membantumu me-POST — isinya hanya pesan klaim publik yang hanya bisa membayar ke alamatmu. Yang **tidak pernah** boleh dibagikan: seed phrase, private key, password wallet, dan file keystore/backup. Siapa pun yang memintanya adalah penipu, tanpa kecuali.
+Payload klaim (teks + signature) boleh dibagikan **hanya** kepada orang yang membantumu me-POST, dan **hanya** untuk teks klaim faucet yang persis ini — karena signature ini terikat pada teks tersebut dan hanya bisa membayar ke alamat yang tertulis di dalamnya. Ini **bukan** berarti signature pada umumnya aman dibagikan: sebuah signature hanya seaman teks yang kamu tandatangani. Karena itu, sebelum menandatangani selalu periksa karakter per karakter bahwa format teksnya persis seperti Langkah 1 dan alamat di dalamnya adalah alamatmu — dan jangan pernah menandatangani teks lain yang diberikan orang lain, apa pun alasannya ("teks verifikasi", "teks login", dan sejenisnya). Yang juga **tidak pernah** boleh dibagikan: seed phrase, private key, password wallet, dan file keystore/backup. Siapa pun yang memintanya adalah penipu, tanpa kecuali.
 
 ### Langkah 3 — Susun payload JSON
 
@@ -170,6 +170,7 @@ Pengaman bila miner tidak merespons: channel yang tidak di-ack bisa direfund lew
 ## 8. Catatan penting
 
 - **Keamanan wallet di atas segalanya.** Tidak ada aktivitas onchain, connect wallet, atau tanda tangan apa pun yang boleh dilakukan pihak lain atas namamu. Seed phrase, private key, password, PIN, OTP, token sesi, dan file keystore **tidak pernah** diketik di chat, tidak pernah dikirim ke siapa pun — termasuk yang mengaku admin/support FLOP. Tanda tangan selalu kamu lakukan sendiri di wallet-mu.
+- **Signature bukan barang yang otomatis aman dibagikan.** Yang relatif aman hanya payload klaim faucet di panduan ini, karena teksnya terikat pada genesis chain + alamatmu dan hasilnya tidak bisa dialihkan ke alamat lain. Bahayanya ada pada kebiasaannya: phisher mengeksploitasi orang yang terbiasa menandatangani teks tanpa membaca. Selalu baca teks yang kamu tandatangani, cocokkan format dan alamatnya karakter per karakter, dan tolak teks apa pun di luar format klaim ini — satu karakter berbeda berarti teks yang berbeda.
 - **Hanya domain resmi.** Faucet dan dokumentasi resmi hanya di `flop.network` / `faucet.flop.network`; penandatanganan hanya di `polkadot.js.org`. Situs "claim", "airdrop", atau "mint" lain yang meminta connect/sign patut dicurigai sebagai drainer — ada situs peniru yang sudah ditandai komunitas; jangan tanda tangani apa pun dari tautan yang tidak kamu verifikasi sendiri.
 - **Satu peserta, satu skor.** Aturan resmi fase berskor: hanya permintaan independen yang dihitung. Memecah aktivitas ke banyak wallet untuk menggandakan hasil bertentangan dengan aturan mainnya.
 - **503 dan 429 adalah cuaca, bukan vonis.** Keduanya berarti "coba lagi nanti", dan protokol resminya memang memerintahkan mengulang nonce yang sama sampai ada hasil final. Yang kalah adalah yang berhenti di percobaan ke-50.
