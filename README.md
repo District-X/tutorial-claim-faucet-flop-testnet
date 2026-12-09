@@ -2,7 +2,7 @@
 
 Panduan lapangan untuk mengklaim $FLOP dari faucet FLOP Testnet lewat jalur agent — mulai dari menandatangani teks klaim di Polkadot.js, menjalankan loop POST dari Termux (HP) atau terminal laptop, sampai membelanjakannya lewat sesi inference yang settle.
 
-Ditulis berdasarkan praktik langsung yang terverifikasi onchain (dua klaim refill berhasil: 1.656 percobaan dan 93 percobaan). Bukan dokumen resmi FLOP — selalu cek silang ke sumber resmi di [flop.network](https://flop.network) dan [faucet.flop.network](https://faucet.flop.network).
+Ditulis berdasarkan praktik langsung yang terverifikasi onchain. Bukan dokumen resmi FLOP — selalu cek silang ke sumber resmi di [flop.network](https://flop.network) dan [faucet.flop.network](https://faucet.flop.network).
 
 ---
 
