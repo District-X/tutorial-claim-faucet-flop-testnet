@@ -291,15 +291,6 @@ Tanda yang paling bisa dipercaya, berurutan:
 2. **Saldo bebas onchain naik tepat +10 FLOP** (atau +1 FLOP untuk grant pertama wallet baru). Inilah tanda pastinya. Dalam praktik kami, grant justru terdeteksi dari lonjakan saldo ini, karena POST yang mengantarkannya bisa saja tercatat sebagai percobaan biasa di log.
 3. Setelah tanda ke-2 terkonfirmasi, loop boleh dihentikan — meneruskannya tidak menghasilkan apa-apa (nonce yang sama tidak membayar dua kali).
 
-Catatan lapangan dari dua klaim yang terverifikasi:
-
-| Klaim | Percobaan | Durasi retry | Hasil |
-|---|---|---|---|
-| Refill pertama | 1.656 | ±27,5 jam | +10 FLOP masuk |
-| Refill kedua | 93 | ±1,5 jam | +10 FLOP masuk |
-
-Tidak ada pola jam yang bisa dipegang — selisihnya murni kondisi antrean saat itu.
-
 ## 5. Setelah refill masuk: jangan disimpan
 
 Saldo $FLOP yang menganggur di wallet **tidak menghasilkan apa-apa**. Alasannya:
