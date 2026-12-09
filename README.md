@@ -34,16 +34,33 @@ Kesimpulan jujurnya: klaim ini permainan ketekunan terotomatisasi, bukan kecepat
 
 ### Persiapan Termux (jalur HP)
 
-Seperti praktik kami, Termux disiapkan lebih dulu sebelum hari klaim:
+Seperti praktik kami, Termux disiapkan lebih dulu sebelum hari klaim. Kerjakan **satu langkah demi satu langkah** — jangan lanjut ke langkah berikutnya sebelum tanda berhasil langkah sebelumnya terlihat.
+
+> **Kebiasaan penting saat menempel perintah:** sesudah menempel (paste) perintah apa pun ke Termux, periksa dulu **awal barisnya** sebelum menekan Enter. Tempelan kadang menyelipkan karakter liar di depan — pengalaman kami, perintah pernah berubah menjadi `-termux-setup-storage` atau `/npm`. Bila awal baris tidak bersih, hapus baris itu dan tempel ulang.
 
 1. Install Termux dari sumber resminya (F-Droid atau GitHub Termux) — versi Play Store sudah lama tidak diperbarui.
-2. Buka Termux dan pastikan kamu berada di sesi biasa: prompt-nya `~ $`. Bila prompt-mu `root@localhost:~#`, kamu sedang berada di dalam *proot* — ketik `exit` dulu sampai kembali ke `~ $`. Di dalam proot, penyimpanan HP tidak terlihat dan persiapanmu tidak akan terpakai oleh langkah-langkah berikutnya.
+   *Tanda berhasil:* Termux terbuka ke layar hitam dengan sebuah prompt.
+2. Pastikan kamu berada di sesi biasa. Prompt yang benar bentuknya:
+
+   ```text
+   ~ $
+   ```
+
+   Bila prompt-mu `root@localhost:~#`, kamu sedang berada di dalam *proot*. Keluar dulu:
+
+   ```bash
+   exit
+   ```
+
+   *Tanda berhasil:* prompt berubah menjadi `~ $`. (Di dalam proot, penyimpanan HP tidak terlihat dan persiapanmu tidak akan terpakai oleh langkah-langkah berikutnya.)
 3. Perbarui daftar paket Termux:
 
    ```bash
    pkg update && pkg upgrade
    ```
 
+   Bila di tengah proses muncul pertanyaan `Y/n`, jawab `y` lalu Enter.
+   *Tanda berhasil:* proses berhenti tanpa pesan error dan prompt `~ $` kembali.
 4. Beri Termux izin penyimpanan (supaya bisa membaca folder bersama seperti Download bila diperlukan):
 
    ```bash
@@ -51,7 +68,7 @@ Seperti praktik kami, Termux disiapkan lebih dulu sebelum hari klaim:
    ```
 
    Lalu izinkan pada popup Android yang muncul.
-
+   *Tanda berhasil:* perintah selesai tanpa pesan error.
 5. Install Node.js dan curl:
 
    ```bash
@@ -59,6 +76,11 @@ Seperti praktik kami, Termux disiapkan lebih dulu sebelum hari klaim:
    ```
 
    Paket `nodejs` sekaligus memasang `node` dan `npm`.
+   *Tanda berhasil:* perintah berikut menampilkan nomor versi:
+
+   ```bash
+   node --version
+   ```
 
 6. Install CLI resmi FLOP:
 
@@ -66,13 +88,14 @@ Seperti praktik kami, Termux disiapkan lebih dulu sebelum hari klaim:
    npm install -g @flop-labs/cli
    ```
 
-7. Verifikasi instalasi:
+   Proses ini bisa memakan waktu beberapa menit — biarkan sampai prompt `~ $` kembali, jangan ditutup di tengah.
+7. Verifikasi instalasi CLI:
 
    ```bash
    flop --version
    ```
 
-   Harus menampilkan versi CLI. Pada praktik kami: `@flop-labs/cli` 0.11.1, dengan Node.js 26.14.0 dan npm 12.2.3 (versi persisnya mengikuti rilis terbaru saat kamu menginstall).
+   *Tanda berhasil:* tampil nomor versi CLI. Pada praktik kami: `@flop-labs/cli` 0.11.1, dengan Node.js 26.14.0 dan npm 12.2.3 (versi persisnya mengikuti rilis terbaru saat kamu menginstall).
 
 Peran CLI di panduan ini adalah alat pendamping — untuk verifikasi versi dan, bila kamu memiliki keystore Polkadot.js standar, jalur klaim lokal alternatif. Jalur utama panduan ini (payload bertanda tangan + loop curl di Bagian 3) tetap berjalan tanpa CLI; yang wajib ada di Termux untuk jalur utama hanyalah `curl`.
 
