@@ -32,9 +32,20 @@ Kesimpulan jujurnya: klaim ini permainan ketekunan terotomatisasi, bukan kecepat
 
 > Catatan jalur alternatif: ada juga CLI resmi `@flop-labs/cli`. Jalur itu butuh file keystore Polkadot.js standar + password. **File ekspor dari aplikasi mobile SubWallet BUKAN keystore standar** (isinya wadah backup banyak akun) dan ditolak CLI — jangan buang waktu di rute itu. Panduan ini memakai jalur payload bertanda tangan, yang tidak butuh keystore sama sekali.
 
-### Persiapan Termux (jalur HP)
+Persiapan lengkap tiap perangkat tidak ditulis terpisah di sini — ia berada di dalam jalurnya masing-masing pada Bagian 3. Pilih **Jalur A (HP/Termux)** atau **Jalur B (Laptop)** dan ikuti alurnya dari langkah pertama sampai terakhir.
 
-Seperti praktik kami, Termux disiapkan lebih dulu sebelum hari klaim. Kerjakan **satu langkah demi satu langkah** — jangan lanjut ke langkah berikutnya sebelum tanda berhasil langkah sebelumnya terlihat.
+## 3. Langkah demi langkah — pilih satu jalur, ikuti sampai selesai
+
+Ada dua jalur lengkap menuju klaim yang sama. **Pilih satu jalur dan ikuti dari langkah pertama sampai terakhir tanpa berpindah jalur.** Setiap jalur berdiri sendiri — persiapan perangkat, penandatanganan, dan loop-nya berada dalam satu alur yang berurutan:
+
+- **Jalur A — HP (Termux):** semua dikerjakan dari HP Android; loop POST berjalan di Termux memakai jaringan HP-mu.
+- **Jalur B — Laptop:** semua dikerjakan dari laptop; loop POST berjalan di terminal laptop.
+
+### Jalur A — HP (Termux)
+
+#### A1. Persiapan Termux
+
+Termux disiapkan lebih dulu sebelum hari klaim. Kerjakan **satu langkah demi satu langkah** — jangan lanjut ke langkah berikutnya sebelum tanda berhasil langkah sebelumnya terlihat.
 
 > **Kebiasaan penting saat menempel perintah:** sesudah menempel (paste) perintah apa pun ke Termux, periksa dulu **awal barisnya** sebelum menekan Enter. Tempelan kadang menyelipkan karakter liar di depan — pengalaman kami, perintah pernah berubah menjadi `-termux-setup-storage` atau `/npm`. Bila awal baris tidak bersih, hapus baris itu dan tempel ulang.
 
@@ -97,18 +108,16 @@ Seperti praktik kami, Termux disiapkan lebih dulu sebelum hari klaim. Kerjakan *
 
    *Tanda berhasil:* tampil nomor versi CLI. Pada praktik kami: `@flop-labs/cli` 0.11.1, dengan Node.js 26.14.0 dan npm 12.2.3 (versi persisnya mengikuti rilis terbaru saat kamu menginstall).
 
-Peran CLI di panduan ini adalah alat pendamping — untuk verifikasi versi dan, bila kamu memiliki keystore Polkadot.js standar, jalur klaim lokal alternatif. Jalur utama panduan ini (payload bertanda tangan + loop curl di Bagian 3) tetap berjalan tanpa CLI; yang wajib ada di Termux untuk jalur utama hanyalah `curl`.
+Peran CLI di panduan ini adalah alat pendamping — untuk verifikasi versi dan, bila kamu memiliki keystore Polkadot.js standar, jalur klaim lokal alternatif. Jalur utama panduan ini (payload bertanda tangan + loop curl) tetap berjalan tanpa CLI; yang wajib ada di Termux untuk jalur utama hanyalah `curl`.
 
-## 3. Langkah demi langkah
-
-### Langkah 0 — Cek kelayakan dulu
+#### A2. Cek kelayakan dulu
 
 Sebelum menandatangani apa pun, pastikan dua syarat ini terpenuhi, kalau tidak klaim pasti tertolak:
 
 - Sudah ≥24 jam sejak grant terakhirmu **masuk** (bukan sejak kamu mulai mencoba).
 - Grant sebelumnya sudah dibelanjakan lewat sesi inference yang settle ≥0,5 FLOP (lihat Bagian 6). Untuk klaim pertama kali di wallet baru, syarat belanja tidak berlaku — grant pertamamu adalah **1 FLOP**, refill berikutnya 10 FLOP.
 
-Cek saldo dan status faucet:
+Cek status faucet dari Termux:
 
 ```bash
 curl -s https://faucet.flop.network/limits
@@ -116,7 +125,7 @@ curl -s https://faucet.flop.network/limits
 
 Perhatikan `faucet.status` (`open`), `faucet.pendingGrants`, dan `claimService.indexerReady` (`true`).
 
-### Langkah 1 — Siapkan teks tanda tangan
+#### A3. Siapkan teks tanda tangan
 
 Format teks klaim bersifat persis, jangan diubah satu karakter pun:
 
@@ -134,51 +143,145 @@ Contoh teks jadi:
 flop-faucet-agent/v1|0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800|5CONTOHalamatWALLETkamuXXXXXXXXXXXXXXXXXXXX|1796826973194
 ```
 
-### Langkah 2 — Tandatangani di Polkadot.js Apps
+#### A4. Tandatangani di Polkadot.js Apps
+
+Tetap di HP, buka browser yang terhubung dengan SubWallet-mu (browser yang mendukung ekstensi, atau SubWallet yang terhubung ke Polkadot.js Apps):
 
 1. Buka [https://polkadot.js.org/apps/#/signing](https://polkadot.js.org/apps/#/signing) (menu **Developer → Sign and verify**).
-2. Pilih akunmu di pemilih akun (akun dari ekstensi SubWallet).
-3. Tempel teks klaim dari Langkah 1 ke kolom pesan persis sama — tanpa spasi tambahan, tanpa tanda kutip, tanpa baris baru.
-4. Klik **Sign** (Tandatangan pesan), lalu setujui di popup SubWallet dengan password-mu (kamu ketik sendiri di wallet-mu).
+2. Pilih akunmu di pemilih akun (akun dari SubWallet).
+3. Tempel teks klaim dari A3 ke kolom pesan persis sama — tanpa spasi tambahan, tanpa tanda kutip, tanpa baris baru.
+4. Klik **Sign** (Tandatangan pesan), lalu setujui di SubWallet dengan password-mu (kamu ketik sendiri di wallet-mu).
 5. Salin **signature** yang muncul (diawali `0x...`, 64 byte).
 
-Sebelum menandatangani, selalu periksa karakter per karakter bahwa format teksnya persis seperti Langkah 1 dan alamat di dalamnya adalah alamatmu — dan jangan pernah menandatangani teks lain yang diberikan orang lain, apa pun alasannya ("teks verifikasi", "teks login", dan sejenisnya). Sebuah signature terikat pada teks yang kamu tandatangani; menandatangani teks yang salah bisa berarti menyetujui hal yang tidak kamu maksud. Yang **tidak pernah** boleh dibagikan: seed phrase, private key, password wallet, dan file keystore/backup. Siapa pun yang memintanya adalah penipu, tanpa kecuali.
+Sebelum menandatangani, selalu periksa karakter per karakter bahwa format teksnya persis seperti A3 dan alamat di dalamnya adalah alamatmu — dan jangan pernah menandatangani teks lain yang diberikan orang lain, apa pun alasannya ("teks verifikasi", "teks login", dan sejenisnya). Sebuah signature terikat pada teks yang kamu tandatangani; menandatangani teks yang salah bisa berarti menyetujui hal yang tidak kamu maksud. Yang **tidak pernah** boleh dibagikan: seed phrase, private key, password wallet, dan file keystore/backup. Siapa pun yang memintanya adalah penipu, tanpa kecuali.
 
-### Langkah 3 — Susun payload JSON
+#### A5. Susun payload JSON
 
 ```json
 {"address":"<ALAMAT_WALLET>","nonce":"<NONCE>","signature":"0x<SIGNATURE>"}
 ```
 
-Nonce dan signature harus persis dari Langkah 1–2. Payload ini **idempoten**: address+nonce yang sama tidak akan pernah membayar dua kali, jadi aman di-POST berulang-ulang.
+Nonce dan signature harus persis dari A3–A4. Payload ini **idempoten**: address+nonce yang sama tidak akan pernah membayar dua kali, jadi aman di-POST berulang-ulang.
 
-### Langkah 4 — Jalankan loop POST (Termux HP atau terminal laptop)
+#### A6. Jalankan loop POST di Termux
 
-Endpoint: `POST https://faucet.flop.network/v1/testnet/agent-claims`
+Kembali ke Termux. Endpoint tujuannya: `POST https://faucet.flop.network/v1/testnet/agent-claims`
 
-Di Termux maupun terminal laptop, polanya sama:
+Simpan payload ke variabel (tekan Enter setelah menempel baris ini):
 
 ```bash
 PAYLOAD='{"address":"<ALAMAT_WALLET>","nonce":"<NONCE>","signature":"0x<SIGNATURE>"}'
 ```
 
-Tekan Enter setelah menempel baris di atas (ini hanya menyimpan payload ke variabel).
+Lalu jalankan loop-nya (tekan Enter — loop langsung berjalan sendiri, satu POST tiap 60 detik):
 
 ```bash
 while true; do echo "=== $(date '+%H:%M:%S') ==="; curl -s -X POST https://faucet.flop.network/v1/testnet/agent-claims -H 'content-type: application/json' -d "$PAYLOAD"; echo; sleep 60; done
 ```
 
-Tekan Enter — loop langsung berjalan sendiri, satu POST tiap 60 detik. (Skrip yang sama tersedia sebagai file `loop-klaim.sh` di repo ini.)
+(Skrip yang sama tersedia sebagai file `loop-klaim.sh` di repo ini.)
 
 Kenapa 60 detik dan bukan lebih cepat? Karena hambatannya adalah kapasitas antrean faucet, bukan kecepatanmu. Menembak lebih cepat hanya menaikkan risiko kena throttle per-IP tanpa menaikkan peluang.
 
-Hentikan loop dengan **Volume Down + C** di Termux, atau **Ctrl + C** di laptop.
+Selama loop berjalan, biarkan sesi Termux ini terbuka — menutup aplikasi Termux menghentikan loop. Hentikan loop dengan **Volume Down + C** bila sudah selesai atau ingin berhenti.
 
-### Langkah 5 — Pantau dan verifikasi
+#### A7. Pantau dan verifikasi
 
 - Respons `503 faucet_busy` / `429 ip_cooldown` = belum final, **biarkan loop jalan**.
 - Jangan ganti nonce di tengah jalan. Nonce baru hanya dipakai setelah ada hasil final (grant masuk, atau faucet menyatakan nonce-mu tercatat gagal).
-- Verifikasi keberhasilan **selalu di chain**, bukan dari layar loop: cek saldo akunmu di Polkadot.js Apps atau explorer [testnet.flopscan.io](https://testnet.flopscan.io).
+- Verifikasi keberhasilan **selalu di chain**, bukan dari layar loop: cek saldo akunmu di Polkadot.js Apps atau explorer [testnet.flopscan.io](https://testnet.flopscan.io). Tanda-tanda keberhasilan lengkapnya ada di Bagian 4.
+
+### Jalur B — Laptop
+
+#### B1. Persiapan laptop
+
+1. Browser (Chrome atau sejenisnya) dengan **ekstensi SubWallet** terpasang, wallet terbuka (sudah kamu buka kuncinya sendiri), dan akunmu terlihat.
+2. Terminal bawaan sistem (Terminal di macOS/Linux, atau WSL/Git Bash di Windows) dengan `curl` tersedia. Cek dengan:
+
+   ```bash
+   curl --version
+   ```
+
+   *Tanda berhasil:* tampil nomor versi curl. (Di macOS dan Linux umumnya curl sudah terpasang; di Windows pakai WSL atau Git Bash.)
+
+#### B2. Cek kelayakan dulu
+
+Sebelum menandatangani apa pun, pastikan dua syarat ini terpenuhi, kalau tidak klaim pasti tertolak:
+
+- Sudah ≥24 jam sejak grant terakhirmu **masuk** (bukan sejak kamu mulai mencoba).
+- Grant sebelumnya sudah dibelanjakan lewat sesi inference yang settle ≥0,5 FLOP (lihat Bagian 6). Untuk klaim pertama kali di wallet baru, syarat belanja tidak berlaku — grant pertamamu adalah **1 FLOP**, refill berikutnya 10 FLOP.
+
+Cek status faucet dari terminal:
+
+```bash
+curl -s https://faucet.flop.network/limits
+```
+
+Perhatikan `faucet.status` (`open`), `faucet.pendingGrants`, dan `claimService.indexerReady` (`true`).
+
+#### B3. Siapkan teks tanda tangan
+
+Format teks klaim bersifat persis, jangan diubah satu karakter pun:
+
+```text
+flop-faucet-agent/v1|<GENESIS_HASH>|<ALAMAT_WALLET>|<NONCE>
+```
+
+- `GENESIS_HASH` FLOP Testnet: `0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800`
+- `ALAMAT_WALLET`: alamat SubWallet-mu (format SS58 42, diawali angka 5).
+- `NONCE`: angka desimal epoch **milidetik** saat ini (contoh: `1796826973194`). Syaratnya: harus **lebih besar** dari nonce terakhir yang pernah kamu pakai. Cara mudahnya: pakai epoch milidetik saat ini juga, karena waktu selalu maju.
+
+Contoh teks jadi:
+
+```text
+flop-faucet-agent/v1|0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800|5CONTOHalamatWALLETkamuXXXXXXXXXXXXXXXXXXXX|1796826973194
+```
+
+#### B4. Tandatangani di Polkadot.js Apps
+
+1. Buka [https://polkadot.js.org/apps/#/signing](https://polkadot.js.org/apps/#/signing) (menu **Developer → Sign and verify**).
+2. Pilih akunmu di pemilih akun (akun dari ekstensi SubWallet).
+3. Tempel teks klaim dari B3 ke kolom pesan persis sama — tanpa spasi tambahan, tanpa tanda kutip, tanpa baris baru.
+4. Klik **Sign** (Tandatangan pesan), lalu setujui di popup SubWallet dengan password-mu (kamu ketik sendiri di wallet-mu).
+5. Salin **signature** yang muncul (diawali `0x...`, 64 byte).
+
+Sebelum menandatangani, selalu periksa karakter per karakter bahwa format teksnya persis seperti B3 dan alamat di dalamnya adalah alamatmu — dan jangan pernah menandatangani teks lain yang diberikan orang lain, apa pun alasannya ("teks verifikasi", "teks login", dan sejenisnya). Sebuah signature terikat pada teks yang kamu tandatangani; menandatangani teks yang salah bisa berarti menyetujui hal yang tidak kamu maksud. Yang **tidak pernah** boleh dibagikan: seed phrase, private key, password wallet, dan file keystore/backup. Siapa pun yang memintanya adalah penipu, tanpa kecuali.
+
+#### B5. Susun payload JSON
+
+```json
+{"address":"<ALAMAT_WALLET>","nonce":"<NONCE>","signature":"0x<SIGNATURE>"}
+```
+
+Nonce dan signature harus persis dari B3–B4. Payload ini **idempoten**: address+nonce yang sama tidak akan pernah membayar dua kali, jadi aman di-POST berulang-ulang.
+
+#### B6. Jalankan loop POST di terminal laptop
+
+Endpoint tujuannya: `POST https://faucet.flop.network/v1/testnet/agent-claims`
+
+Simpan payload ke variabel (tekan Enter setelah menempel baris ini):
+
+```bash
+PAYLOAD='{"address":"<ALAMAT_WALLET>","nonce":"<NONCE>","signature":"0x<SIGNATURE>"}'
+```
+
+Lalu jalankan loop-nya (tekan Enter — loop langsung berjalan sendiri, satu POST tiap 60 detik):
+
+```bash
+while true; do echo "=== $(date '+%H:%M:%S') ==="; curl -s -X POST https://faucet.flop.network/v1/testnet/agent-claims -H 'content-type: application/json' -d "$PAYLOAD"; echo; sleep 60; done
+```
+
+(Skrip yang sama tersedia sebagai file `loop-klaim.sh` di repo ini.)
+
+Kenapa 60 detik dan bukan lebih cepat? Karena hambatannya adalah kapasitas antrean faucet, bukan kecepatanmu. Menembak lebih cepat hanya menaikkan risiko kena throttle per-IP tanpa menaikkan peluang.
+
+Hentikan loop dengan **Ctrl + C** bila sudah selesai atau ingin berhenti.
+
+#### B7. Pantau dan verifikasi
+
+- Respons `503 faucet_busy` / `429 ip_cooldown` = belum final, **biarkan loop jalan**.
+- Jangan ganti nonce di tengah jalan. Nonce baru hanya dipakai setelah ada hasil final (grant masuk, atau faucet menyatakan nonce-mu tercatat gagal).
+- Verifikasi keberhasilan **selalu di chain**, bukan dari layar loop: cek saldo akunmu di Polkadot.js Apps atau explorer [testnet.flopscan.io](https://testnet.flopscan.io). Tanda-tanda keberhasilan lengkapnya ada di Bagian 4.
 
 ## 4. Ciri atau tanda loop berhasil
 
@@ -229,7 +332,7 @@ Pengaman bila miner tidak merespons: channel yang tidak di-ack bisa direfund lew
 
 1. **Tunggu jendelanya:** 24 jam sejak grant sebelumnya **masuk** (jam masuknya, bukan jam kamu mulai mencoba, dan bukan berganti hari kalender).
 2. **Pastikan syarat belanja terpenuhi:** grant terakhir sudah dibelanjakan lewat sesi inference yang settle ≥0,5 FLOP. Tanpa ini, klaim ditolak walaupun jendela waktunya terbuka.
-3. **Ulangi Bagian 3 persis sama**, dengan dua perbedaan:
+3. **Ulangi jalurmu di Bagian 3 persis sama**, dengan dua perbedaan:
    - **Nonce baru** — epoch milidetik terbaru, lebih besar dari nonce klaim sebelumnya.
    - **Signature baru** — tanda tangani ulang teks dengan nonce baru itu di Polkadot.js (signature lama tidak berlaku untuk nonce baru).
 4. Jalankan loop lagi sampai grant masuk, verifikasi +10 di chain, lalu belanjakan lagi. Begitu seterusnya selama fase testnet berjalan.
